@@ -23,6 +23,8 @@ struct Config: Codable {
     var vocabulary: [String] = []
     var appendSpace = true
     var restoreClipboard = true
+    /// Troubleshooting: keep the most recent recording as ~/Library/Logs/Typess/last.wav.
+    var saveLastRecording = false
 
     init() {}
 
@@ -42,6 +44,7 @@ struct Config: Codable {
         vocabulary = try c.decodeIfPresent([String].self, forKey: .vocabulary) ?? d.vocabulary
         appendSpace = try c.decodeIfPresent(Bool.self, forKey: .appendSpace) ?? d.appendSpace
         restoreClipboard = try c.decodeIfPresent(Bool.self, forKey: .restoreClipboard) ?? d.restoreClipboard
+        saveLastRecording = try c.decodeIfPresent(Bool.self, forKey: .saveLastRecording) ?? d.saveLastRecording
     }
 
     static let supportDir: URL = {

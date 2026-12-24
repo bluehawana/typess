@@ -12,5 +12,7 @@ let package = Package(
         .target(name: "TypessCore", path: "Sources/TypessCore"),
         // The Mac menu bar app.
         .executableTarget(name: "Typess", dependencies: ["TypessCore"], path: "Sources/Typess"),
+        .testTarget(name: "TypessCoreTests", dependencies: ["TypessCore"]),
+        .testTarget(name: "TypessTests", dependencies: ["Typess"]),
     ]
 )

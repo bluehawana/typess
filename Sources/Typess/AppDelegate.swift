@@ -137,11 +137,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         isBusy = true
         hud.show(.working("Transcribing…"))
+        // Quiet recordings are recognized far less reliably, so bring them up to full level.
+        let gain = min(20, 0.9 / peak)
+        let audio = gain > 1.2 ? samples.map { $0 * gain } : samples
         let config = self.config
+        if config.saveLastRecording {
+            try? Recorder.wav(from: audio).write(to: logURL.deletingLastPathComponent().appendingPathComponent("last.wav"))
+        }
         Task {
             let started = Date()
             do {
-                let raw = try await transcriber.transcribe(wav: Recorder.wav(from: samples))
+                let raw = try await transcriber.transcribe(wav: Recorder.wav(from: audio))
                 guard !raw.isEmpty else {
                     await MainActor.run { self.done(message: "Didn't catch that") }
                     return
@@ -151,7 +157,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                     await MainActor.run { self.hud.show(.working("Polishing…")) }
                     text = await Cleaner(config: config).clean(raw) ?? raw
                 }
-                log(String(format: "dictated %.1fs of audio in %.1fs", seconds, Date().timeIntervalSince(started)))
+                log(String(format: "dictated %.1fs of audio in %.1fs (peak level %.3f)", seconds, Date().timeIntervalSince(started), peak))
                 let final = text
                 await MainActor.run { self.deliver(final) }
             } catch {

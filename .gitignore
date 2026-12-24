@@ -38,3 +38,4 @@ credentials*
 
 # iOS: personal signing settings
 Local.xcconfig
+build-device/

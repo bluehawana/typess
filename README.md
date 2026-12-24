@@ -137,7 +137,16 @@ swift build -c release
 .build/release/Typess --polish "he go to school yesterday"   # run only the polish step
 ```
 
-Mac logs are in `~/Library/Logs/Typess/`.
+Tests:
+
+```sh
+swift test                                       # unit tests for the shared core and the Mac app
+scripts/live-test.sh "Please add a spinner"      # end-to-end check of the installed Mac app
+```
+
+The live test opens a small window, holds the dictation key, speaks the sentence through the speakers and prints what Typess pasted. Run it in a quiet room, and give your terminal the Accessibility permission so it can press the key. Set `TYPESS_TEST_MODE=tap` to test hands-free mode.
+
+Mac logs are in `~/Library/Logs/Typess/`. Set `"saveLastRecording": true` in the settings to keep the most recent recording there as `last.wav` when you are troubleshooting recognition.
 
 ## Known limits
 
