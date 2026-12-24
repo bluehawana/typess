@@ -1,0 +1,37 @@
+# Build output
+.build/
+build/
+DerivedData/
+*.xcodeproj/
+xcuserdata/
+.swiftpm/
+*.dSYM/
+
+# Speech models and recordings
+*.bin
+*.gguf
+*.wav
+*.m4a
+models/
+
+# Personal settings, logs and history
+config.json
+*.log
+
+# Credentials and signing material
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+secrets*
+credentials*
+
+# Tools and OS
+.claude/
+.vscode/
+.idea/
+.DS_Store
