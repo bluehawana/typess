@@ -1,0 +1,5 @@
+// Copy to Local.xcconfig (ignored by git) and fill in.
+// Your Apple Developer team ID, shown under Membership at developer.apple.com.
+DEVELOPMENT_TEAM = ABCDE12345
+// A reverse-domain prefix you own; the app becomes <prefix>.typess.
+BUNDLE_PREFIX = com.example.yourname

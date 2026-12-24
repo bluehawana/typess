@@ -1,0 +1,80 @@
+# Generates Typess.xcodeproj. Run `xcodegen` in this folder after changing it.
+name: Typess
+options:
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config.xcconfig
+  Release: Config.xcconfig
+packages:
+  TypessCore:
+    path: ..
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  # Named TypessApp so its scheme does not clash with the Mac target in Package.swift.
+  TypessApp:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    dependencies:
+      - package: TypessCore
+      - target: TypessKeyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_PREFIX).typess
+        PRODUCT_NAME: Typess
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Typess
+        TypessAppGroup: group.$(BUNDLE_PREFIX).typess
+        UILaunchScreen: {}
+        UIBackgroundModes: [audio]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSMicrophoneUsageDescription: Typess listens while you dictate and turns your speech into text on this device.
+        NSSpeechRecognitionUsageDescription: Typess transcribes your dictation on this device.
+        CFBundleURLTypes:
+          - CFBundleURLName: typess
+            CFBundleURLSchemes: [typess]
+    entitlements:
+      path: App/Typess.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.$(BUNDLE_PREFIX).typess
+  TypessKeyboard:
+    type: app-extension
+    platform: iOS
+    sources: [Keyboard, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_PREFIX).typess.keyboard
+    info:
+      path: Keyboard/Info.plist
+      properties:
+        CFBundleDisplayName: Typess
+        TypessAppGroup: group.$(BUNDLE_PREFIX).typess
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: en-US
+            RequestsOpenAccess: true
+    entitlements:
+      path: Keyboard/TypessKeyboard.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.$(BUNDLE_PREFIX).typess

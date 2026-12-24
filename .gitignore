@@ -35,3 +35,6 @@ credentials*
 .vscode/
 .idea/
 .DS_Store
+
+# iOS: personal signing settings
+Local.xcconfig

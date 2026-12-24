@@ -1,0 +1,6 @@
+// Build settings shared by the app and its keyboard.
+// To run on your own device, copy Local.xcconfig.example to Local.xcconfig and
+// fill in your team and a bundle prefix you own. Local.xcconfig is not committed.
+BUNDLE_PREFIX = dev.typess.example
+DEVELOPMENT_TEAM =
+#include? "Local.xcconfig"
